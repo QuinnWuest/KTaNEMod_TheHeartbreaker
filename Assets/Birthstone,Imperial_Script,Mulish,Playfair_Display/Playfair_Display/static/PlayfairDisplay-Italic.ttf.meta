@@ -1,0 +1,34 @@
+fileFormatVersion: 2
+guid: e1953f8174d874c638a39fbf7c0380d9
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Playfair Display
+  fontNames:
+  - Playfair Display
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 828f00122546842d28920cc4cdcc42c6, type: 3}
+  - {fileID: 12800000, guid: 4a6bdc141cf754ca39211b27d5b73950, type: 3}
+  - {fileID: 12800000, guid: 871e5ec5215fb4c9f8114c3db44b8afd, type: 3}
+  - {fileID: 12800000, guid: ddb7a9863b0ba4fa4bfc8f6d9262068b, type: 3}
+  - {fileID: 12800000, guid: 9a09fae7640bd4d57bcb32f576f05826, type: 3}
+  - {fileID: 12800000, guid: 79ed04f7fc0e94b20a9302173af29513, type: 3}
+  - {fileID: 12800000, guid: 8741a4a8e894d4b639e90a2910f907d5, type: 3}
+  - {fileID: 12800000, guid: 509c9329418ce4745aa580ac12a0b381, type: 3}
+  - {fileID: 12800000, guid: a5a736ba3fc3f414984a339eefd2a314, type: 3}
+  - {fileID: 12800000, guid: 104c5bdbecca44d97a7de961cd453bd3, type: 3}
+  - {fileID: 12800000, guid: cd32e95cf5c7949fc801afea25c06661, type: 3}
+  - {fileID: 12800000, guid: 6e27143e5f86343a88e1b71fc4627ded, type: 3}
+  - {fileID: 12800000, guid: 6cc728ae4524d4896b04b92b4b9f0999, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

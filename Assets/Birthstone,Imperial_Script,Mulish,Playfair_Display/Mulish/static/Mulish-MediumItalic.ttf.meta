@@ -1,0 +1,34 @@
+fileFormatVersion: 2
+guid: c94bbeed6822944d7897222d7fc159ab
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Mulish
+  fontNames:
+  - Mulish
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 4fb33f20c942e42829bd86fc069bee46, type: 3}
+  - {fileID: 12800000, guid: 4f1724503792642fc832e07e25afd4c6, type: 3}
+  - {fileID: 12800000, guid: 009877b2130424891bd3d126559be42b, type: 3}
+  - {fileID: 12800000, guid: 04ad093702aba4412aadba9d5d536bdc, type: 3}
+  - {fileID: 12800000, guid: 389e1138d22cf4a33b3cd46a4752d4de, type: 3}
+  - {fileID: 12800000, guid: 2a26c538ce5df4cf8abcc9794530f8dd, type: 3}
+  - {fileID: 12800000, guid: 623f696973dc5409db9906c8d3515da1, type: 3}
+  - {fileID: 12800000, guid: b8ed700a5c216431690b4791c2d8c9ef, type: 3}
+  - {fileID: 12800000, guid: 3dcd777cfbaa04e8d895812ecb7b8bb0, type: 3}
+  - {fileID: 12800000, guid: 2abdf10d6f4994250b0c3a67900cf54e, type: 3}
+  - {fileID: 12800000, guid: af3dc15e4c3164a8caf146065ecf130f, type: 3}
+  - {fileID: 12800000, guid: 1328b66e3fce44916aa6dc689db0fc57, type: 3}
+  - {fileID: 12800000, guid: 698a29dea93c544eebf9b5dd95d54745, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

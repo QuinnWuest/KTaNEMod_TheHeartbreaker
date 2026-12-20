@@ -1,0 +1,25 @@
+fileFormatVersion: 2
+guid: 2abdf10d6f4994250b0c3a67900cf54e
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Mulish
+  fontNames:
+  - Mulish
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 009877b2130424891bd3d126559be42b, type: 3}
+  - {fileID: 12800000, guid: 04ad093702aba4412aadba9d5d536bdc, type: 3}
+  - {fileID: 12800000, guid: 2a26c538ce5df4cf8abcc9794530f8dd, type: 3}
+  - {fileID: 12800000, guid: 1328b66e3fce44916aa6dc689db0fc57, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
