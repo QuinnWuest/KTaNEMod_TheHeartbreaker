@@ -15,6 +15,8 @@ public class theHeartbreakerScript : MonoBehaviour
     public KMSelectable[] buttons;
     public GameObject[] buttonObjs;
     public TextMesh[] textNumbers;
+    public Material[] buttonMat;
+    public Renderer[] buttonRender;
 
     private int moduleId;
     private static int moduleIdCounter = 1;
@@ -24,6 +26,8 @@ public class theHeartbreakerScript : MonoBehaviour
     public Color originalColor;
     private List<int> _numberPositions = new List<int>();
     private bool isAnimating, isActive;
+    private int submitDigit = 1;
+    private int randomDigit; 
 
     private void Awake()
     {
@@ -65,6 +69,30 @@ public class theHeartbreakerScript : MonoBehaviour
             firstClick = false;
             StartCoroutine(FadeText());
             return;
+        }
+        if (pos == 25){
+            if (_numberPositions[24] == 0){
+                return;
+            }
+            if (_numberPositions[24] == submitDigit){
+            Debug.Log(_numberPositions[24]);
+            _numberPositions[24] = -1;
+            randomDigit = 24;
+            // Finds Random Card that is not a null card and swaps it with the BR Card.
+            while (_numberPositions[randomDigit] != -1){
+            randomDigit = UnityEngine.Random.Range(1,23);
+            }
+            var temporaryValue = _numberPositions[randomDigit];
+            _numberPositions[randomDigit] = -1;
+            _numberPositions[24] = temporaryValue;
+            StartCoroutine(PingTile(randomDigit));
+            submitDigit++;
+            return;
+            }
+            else{
+                GetComponent<KMBombModule>().HandleStrike();
+                return;
+            }
         }
 
         // Check if the gap is adjacent to the currently pressed button
@@ -128,6 +156,34 @@ public class theHeartbreakerScript : MonoBehaviour
         isAnimating = false;
     }
 
+    private IEnumerator PingTile(int indexN)
+    {
+        isAnimating = true;
+        Color targetColor = Color.blue;
+        Color standardColor = new Color(0.8f, 0.639f, 0.388f, 1f);
+        float elapsedTime = 0f;
+        float duration = 0.1f;
+        buttonRender[indexN].material = buttonMat[1];
+        
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            buttonMat[1].color = Color.Lerp(standardColor, targetColor, elapsedTime / 0.1f);
+            yield return null;
+        }
+        StartCoroutine(waitPeriod(0.5f));
+        elapsedTime = 0f;
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            buttonMat[1].color = Color.Lerp(targetColor, standardColor, elapsedTime / 0.1f);
+            yield return null;
+        }
+        buttonRender[indexN].material = buttonMat[0];
+        isAnimating = false;
+    }
+
     private Vector3 GetTileLocation(int pos)
     {
         var x = ((pos % 5) - 2) * 0.02f;
@@ -146,4 +202,8 @@ public class theHeartbreakerScript : MonoBehaviour
         if (pos / 5 < 4)
             yield return pos + 5;
     }
+
+    IEnumerator waitPeriod(float delay){
+			yield return new WaitForSeconds(delay);
+		}
 }
