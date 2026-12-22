@@ -17,6 +17,7 @@ public class theHeartbreakerScript : MonoBehaviour
     public KMSelectable sacrificeButton;
     public GameObject[] buttonObjs;
     public TextMesh[] textNumbers;
+    public TextMesh timerText;
     public Material[] buttonMat;
 
     private int moduleId;
@@ -28,7 +29,7 @@ public class theHeartbreakerScript : MonoBehaviour
     private List<int> _numberPositions = new List<int>();
     private bool isAnimating, isActive;
     private int submitDigit = 1;
-    private int randomDigit;
+    public int timeLeft = 300;
 
     private void Awake()
     {
@@ -51,10 +52,18 @@ public class theHeartbreakerScript : MonoBehaviour
 
     private void Start()
     {
-        // Shuffle the button numbers
+        fullReset();
+    }
+
+    private void fullReset(){
+       // Shuffle the button numbers
+       firstClick = true;
         _numberPositions = Enumerable.Range(1, 24).ToArray().Shuffle().ToList(); // Shuffle the numbers 0 to 24...
         _numberPositions.Add(0); // Then add a "0" for the blank space
-
+        Debug.LogFormat("[The Heartbreaker #{0}] Board:", moduleId);
+        for (int r = 0; r < 5; r++) {
+        Debug.LogFormat("[The Heartbreaker #{0}] {1} {2} {3} {4} {5}", moduleId, _numberPositions[5 * r], _numberPositions[1 + 5 * r], _numberPositions[2 + 5 * r], _numberPositions[3 + 5 * r], _numberPositions[4 + 5 * r]);
+}
         // if it's blank, disable it, otherwise change the number
         for (int i = 0; i < _numberPositions.Count; i++)
         {
@@ -68,12 +77,11 @@ public class theHeartbreakerScript : MonoBehaviour
     private void ButtonPress(int pos)
     {
         buttons[pos].AddInteractionPunch(0.5f);
-        if (moduleSolved || isAnimating)
-            return;
         if (firstClick)
         {
             firstClick = false;
             StartCoroutine(FadeText(true));
+            StartCoroutine(StartTimer());
             return;
         }
 
@@ -93,8 +101,11 @@ public class theHeartbreakerScript : MonoBehaviour
 
     private void SacrificePress()
     {
+        if (moduleSolved || isAnimating)
+            return;
         if (_numberPositions[24] == 0)
             return;
+
         if (_numberPositions[24] != submitDigit)
         {
             module.HandleStrike();
@@ -104,16 +115,22 @@ public class theHeartbreakerScript : MonoBehaviour
         }
         Debug.Log(_numberPositions[24]);
         _numberPositions[24] = -1;
-        randomDigit = 24;
 
         var randomNonNullCard = Enumerable.Range(0, 24).Where(i => _numberPositions[i] != -1 && _numberPositions[i] != 0).PickRandom();
         int temp = _numberPositions[randomNonNullCard];
         _numberPositions[temp] = _numberPositions[24];
         _numberPositions[24] = temp;
         StartCoroutine(PingTile(24));
+        Audio.PlaySoundAtTransform("stab", sacrificeButton.transform);
         StartCoroutine(PingTile(randomNonNullCard));
 
         submitDigit++;
+        if (submitDigit == 25){
+            moduleSolved = true;
+			GetComponent<KMBombModule>().HandlePass();
+			Audio.PlaySoundAtTransform("SolveSoundUnity", transform);
+            return;
+        }
     }
 
     private IEnumerator ExecuteSwap(int aIx, int bIx)
@@ -165,11 +182,15 @@ public class theHeartbreakerScript : MonoBehaviour
 
     private IEnumerator PingTile(int indexN)
     {
+        if (submitDigit == 25){
+            yield return null;
+        }
         isAnimating = true;
-        Color targetColor = Color.blue;
         Color standardColor = new Color(0.8f, 0.639f, 0.388f, 1f);
         float elapsedTime = 0f;
         float duration = 0.25f;
+        Color targetColor = Color.blue;
+        
         buttonObjs[indexN].GetComponent<MeshRenderer>().material = buttonMat[1];
 
         while (elapsedTime < duration)
@@ -187,6 +208,7 @@ public class theHeartbreakerScript : MonoBehaviour
             yield return null;
         }
         buttonObjs[indexN].GetComponent<MeshRenderer>().material = buttonMat[0];
+
         isAnimating = false;
     }
 
@@ -207,6 +229,21 @@ public class theHeartbreakerScript : MonoBehaviour
             yield return pos - 5;
         if (pos / 5 < 4)
             yield return pos + 5;
+    }
+
+    private IEnumerator StartTimer(){
+        timeLeft = 300;
+        while (timeLeft > 0 && !moduleSolved){
+            Debug.Log(timeLeft);
+            timeLeft -= 1;
+            timerText.text = timeLeft.ToString();
+            Audio.PlaySoundAtTransform("tick", timerText.transform);
+            yield return new WaitForSeconds(1f);
+        }
+        module.HandleStrike();
+        StartCoroutine(FadeText(false));
+        fullReset();
+        yield return null;
     }
 
     IEnumerator waitPeriod(float delay)
