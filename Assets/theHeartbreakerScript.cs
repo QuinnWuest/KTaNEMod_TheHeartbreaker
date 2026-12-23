@@ -19,6 +19,7 @@ public class theHeartbreakerScript : MonoBehaviour
     public TextMesh[] textNumbers;
     public TextMesh timerText;
     public Material[] buttonMat;
+    private Coroutine timerCoroutine;
 
     private int moduleId;
     private static int moduleIdCounter = 1;
@@ -57,6 +58,7 @@ public class theHeartbreakerScript : MonoBehaviour
 
     private void fullReset(){
        // Shuffle the button numbers
+       timeLeft = 300;
        firstClick = true;
         _numberPositions = Enumerable.Range(1, 24).ToArray().Shuffle().ToList(); // Shuffle the numbers 0 to 24...
         _numberPositions.Add(0); // Then add a "0" for the blank space
@@ -81,7 +83,7 @@ public class theHeartbreakerScript : MonoBehaviour
         {
             firstClick = false;
             StartCoroutine(FadeText(true));
-            StartCoroutine(StartTimer());
+            timerCoroutine = StartCoroutine(StartTimer());
             return;
         }
 
@@ -101,27 +103,26 @@ public class theHeartbreakerScript : MonoBehaviour
 
     private void SacrificePress()
     {
-        if (moduleSolved || isAnimating)
+        if (moduleSolved || isAnimating || _numberPositions[24] == 0)
             return;
-        if (_numberPositions[24] == 0)
-            return;
-
+        Debug.Log(_numberPositions[24] != submitDigit);
         if (_numberPositions[24] != submitDigit)
         {
             module.HandleStrike();
             StartCoroutine(FadeText(false));
+            if (timerCoroutine != null)
+            StopCoroutine(timerCoroutine);
             firstClick = true;
             return;
         }
-        Debug.Log(_numberPositions[24]);
         _numberPositions[24] = -1;
 
         var randomNonNullCard = Enumerable.Range(0, 24).Where(i => _numberPositions[i] != -1 && _numberPositions[i] != 0).PickRandom();
         int temp = _numberPositions[randomNonNullCard];
         _numberPositions[temp] = _numberPositions[24];
         _numberPositions[24] = temp;
-        StartCoroutine(PingTile(24));
         Audio.PlaySoundAtTransform("stab", sacrificeButton.transform);
+        StartCoroutine(PingTile(24));
         StartCoroutine(PingTile(randomNonNullCard));
 
         submitDigit++;
@@ -178,7 +179,7 @@ public class theHeartbreakerScript : MonoBehaviour
             textNumbers[i].color = new Color32((byte)originalColor.r, (byte)originalColor.g, (byte)originalColor.b, (byte)end);
 
         isAnimating = false;
-    }
+    }         
 
     private IEnumerator PingTile(int indexN)
     {
@@ -232,9 +233,7 @@ public class theHeartbreakerScript : MonoBehaviour
     }
 
     private IEnumerator StartTimer(){
-        timeLeft = 300;
         while (timeLeft > 0 && !moduleSolved){
-            Debug.Log(timeLeft);
             timeLeft -= 1;
             timerText.text = timeLeft.ToString();
             Audio.PlaySoundAtTransform("tick", timerText.transform);
