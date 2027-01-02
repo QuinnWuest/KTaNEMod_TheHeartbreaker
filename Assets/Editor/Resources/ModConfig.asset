@@ -15,7 +15,14 @@ MonoBehaviour:
   title: The Heartbreaker
   author: Ufoencounter
   description: "Cai, a noite sobre o nosso amor. Cai, e agora s\xF3 restou do amor.
-    Uma palavra, adeus."
+    Uma palavra, adeus.\r\n\r\nModder Secret Santa #3 entry\r\nPrompt by LivreVerte\r\nDeveloped
+    by Ufoencounter\r\n\r\n[url=https://ktane.timwi.de/HTML/The Heartbreaker.html]Manual
+    HTML[/url]\r\n[url=https://ktane.timwi.de/PDF/The Heartbreaker.pdf]Manual PDF[/url]\r\n\r\nPrompt:\r\n\"Defuser:
+    Extreme, Expert: Trivial. More detailed explanation: Some of the most interesting
+    modules on the repo include those that have a very simple premise that can take
+    10 seconds to explain but take a long time to get consistent at. These include
+    Cruel Synesthesia, Rain Hell, Type Beat, among others. Doesn't necessarily have
+    to fit the rating exactly as long as it keeps that idea.\""
   version: V1.0
   outputFolder: build
-  previewImage: {fileID: 0}
+  previewImage: {fileID: 2800000, guid: 4606b010fa3467747ace1b0debe5d4e0, type: 3}
